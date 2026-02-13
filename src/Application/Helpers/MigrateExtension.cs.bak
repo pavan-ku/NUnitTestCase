@@ -1,0 +1,178 @@
+﻿using AutoMapper;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+using Naava.Application.DTO.ApplicationRole;
+using Naava.Application.DTO.ApplicationUser;
+using Naava.Application.Interfaces;
+using Naava.Core;
+using Naava.Core.Entities;
+using Naava.Infrastructure.Context;
+using Naava.Infrastructure.Services.Interfaces;
+using System.Diagnostics;
+
+namespace Naava.Application.Helpers
+{
+    public static class MigrateExtension
+    {
+        private static IShardingConnectionService _shardingConnectionService;
+        private static IApplicationRoleService _roleManager;
+        private static IApplicationUserService _userManager;
+        private static ITenantService _tenantService;
+        private static IApplicationUserService _applicationUserService;
+        private static IConfiguration _configuration;
+        private static IMapper _mapper;
+
+        //public MigrateExtension(IServiceProvider serviceProvider, IConfiguration configuration)
+        //{
+        //    _tenantService = serviceProvider.GetRequiredService<ITenantService>();
+        //    _configuration = configuration;
+        //    _shardingConnectionService = serviceProvider.GetRequiredService<IShardingConnectionService>();
+        //    _roleManager = serviceProvider.GetRequiredService<IApplicationRoleService>();
+        //    _userManager = serviceProvider.GetRequiredService<IApplicationUserService>();
+        //    _applicationUserService = serviceProvider.GetRequiredService<IApplicationUserService>();
+        //    _mapper = serviceProvider.GetRequiredService<IMapper>();
+        //}
+        public static async Task RegisterNaavaApplicationServices(this IServiceCollection services)
+        {
+            try
+            {
+                IServiceProvider serviceProvider = services.BuildServiceProvider();
+                _tenantService =  serviceProvider.GetRequiredService<ITenantService>();
+                _configuration = serviceProvider.GetRequiredService<IConfiguration>();
+                _shardingConnectionService = serviceProvider.GetRequiredService<IShardingConnectionService>();
+                _roleManager = serviceProvider.GetRequiredService<IApplicationRoleService>();
+                _userManager = serviceProvider.GetRequiredService<IApplicationUserService>();
+                _applicationUserService = serviceProvider.GetRequiredService<IApplicationUserService>();
+                _mapper = serviceProvider.GetRequiredService<IMapper>();
+                var options = new DbContextOptionsBuilder<UserDbContext>()
+                .UseMySQL(_configuration.GetConnectionString("DefaultConnection"))
+                .Options;
+                var connectionString = _configuration.GetConnectionString("DefaultConnection");
+                services.AddDbContext<UserDbContext>(options =>
+    options.UseMySQL(connectionString));
+
+               // using (var userDbContext = new UserDbContext(options, ))
+                {
+                    Stopwatch st = new Stopwatch();
+                    st.Start();
+                   UserDbContext userDbContext = services.BuildServiceProvider().GetService<UserDbContext>();
+                    userDbContext.Database.Migrate();
+                    st.Stop();
+                    Console.WriteLine($"User db migrate time taken: {st.ElapsedMilliseconds}");
+                    st.Reset();
+                    st.Start();
+                    AddTenants().Wait();
+                    st.Stop();
+                    Console.WriteLine($"Add tenants time taken: {st.ElapsedMilliseconds}");
+                    st.Reset();
+                    st.Start();
+                    AddRoles().Wait();
+                    st.Stop();
+                    Console.WriteLine($"Add roles time taken:{st.ElapsedMilliseconds}");
+                    st.Reset();
+                    st.Start();
+                    Console.WriteLine($"Add users");
+                    AddUsers().Wait();
+                    st.Stop();
+                    Console.WriteLine($"Add users time taken: {st.ElapsedMilliseconds}");
+                    st.Reset();
+                    st.Start();
+                    userDbContext.SeedData();
+                    st.Stop();
+                    Console.WriteLine($"User db seed data time taken:{st.ElapsedMilliseconds}");
+                }
+
+                var result = await _tenantService.GetAsync();
+                var tenantList=_mapper.Map<List<Tenant>>(result.Entity);
+                foreach (var tenant in tenantList)
+                {
+                    var connection = _shardingConnectionService.SetDatabaseInConnectionString(tenant);
+
+                    var dataOptions = new DbContextOptionsBuilder<DataContext>()
+                .UseMySQL(connection)
+                .Options;
+
+                    using (var dataContext = new DataContext(dataOptions, null))
+                    {
+
+                        dataContext.Database.MigrateAsync().Wait();
+                        dataContext.SeedData();
+
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+<<<<<<< Updated upstream
+                throw new AppException(ex.Message, ex);
+
+=======
+                Console.WriteLine($"Exception message: {ex.Message}");
+                Console.WriteLine($"Exception message: {ex.StackTrace}");
+
+                throw;
+>>>>>>> Stashed changes
+            }
+        }
+
+        private static async Task AddTenants()
+        {
+            var result = await _tenantService.GetAsync(null);
+            var tenantList = (List<Tenant>)result.Entity;
+            if (!tenantList.IsNullOrAny())
+            {
+
+                var tenantRequest = SetUpData.TenantDefinition;
+                tenantRequest.IsActive = true;
+                var result1 = System.Text.Json.JsonSerializer.Serialize(tenantRequest);
+
+                await _tenantService.CreateAsync(tenantRequest);
+            }
+        }
+        private static async Task AddRoles()
+        {
+            var roles = (List<ApplicationRole>)(await _roleManager.GetAsync()).Entity;
+            if (!roles.IsNullOrAny())
+            {
+
+                foreach (var item in SetUpData.RoleDefinition)
+                {
+                    var role = new ApplicationRole { Name = item.Name, Code = item.Code, IsActive = true, Description = item.Description, ShortLabel = item.ShortLabel, RoleType = item.RoleType };
+                    var request = _mapper.Map<ApplicationRoleRequest>(role);
+                    await _roleManager.CreateAsync(request);
+
+                }
+            }
+        }
+        private static async Task AddUsers()
+        {
+            Console.WriteLine($"Add users entered");
+
+            var users = (List<ApplicationUser>)(await _applicationUserService.GetAsync(null)).Entity;
+            Console.WriteLine($"Get users");
+
+            if (!users.IsNullOrAny())
+            {
+
+                foreach (var userData in SetUpData.UserDefinition)
+                {
+                    if (userData.TenantId == null)
+                    {
+                        var userRequest = new ApplicationUserRequest { Email = userData.Email, IsActive = true, Password = "Canarys@123", FirstName = userData.FirstName, IsDeleted = false, Roles = userData.Role, TenantId = userData.TenantId };
+                        await _applicationUserService.CreateAsync(userRequest);
+                    }
+                    else
+                    {
+                        var result = await _tenantService.GetAsync();
+                        var tenantList = (List<Tenant>?)result.Entity;
+                        var userRequest = new ApplicationUserRequest { Email = userData.Email, IsActive = true, Password = "Canarys@123", FirstName = userData.FirstName, IsDeleted = false, Roles = userData.Role, TenantId = tenantList?.FirstOrDefault().TenantId };
+                        await _applicationUserService.CreateAsync(userRequest);
+                    }
+
+                }
+            }
+        }
+    }
+}

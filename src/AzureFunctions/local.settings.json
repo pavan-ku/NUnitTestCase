@@ -1,0 +1,13 @@
+{
+  "IsEncrypted": false,
+  "Values": {
+    "AzureWebJobsStorage": "UseDevelopmentStorage=true",
+    "FUNCTIONS_WORKER_RUNTIME": "dotnet-isolated",
+    "Email": "Nickol1@gmail.com",
+    "password": "Canarys@123",
+    "baseUrl": "https://localhost:44396/api/",
+    "MyTrigger": "0 0 * * 1-5",
+    "PaymentCheckTrigger": "0 */15 * * * *",
+    "AppointmentSlotTrigger":  "0 */10 * * * *"
+  }
+}

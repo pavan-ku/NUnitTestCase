@@ -1,0 +1,396 @@
+ [
+  {
+    "question": "What is your height and weight?",
+    "answerType": 3,
+    "linkedQuestions": null,
+    "userAnswer": [
+      {
+        "info": "Height in feet",
+        "key": "Heightinfeet",
+        "value": " "
+      },
+      {
+        "info": "Height in inches",
+        "key": "Heightininches",
+        "value": " "
+      },
+      {
+        "info": "Weight in pounds",
+        "key": "Weight",
+        "value": " "
+      },
+      {
+        "info": "BMI",
+        "key": "BMI",
+        "value": " "
+      }
+    ],
+    "possibleAnswers": [
+      {
+        "info": "Height in feet",
+        "key": "Heightinfeet",
+        "value": ""
+      },
+      {
+        "info": "Height in inches",
+        "key": "Heightininches",
+        "value": ""
+      },
+      {
+        "info": "Weight",
+        "key": "Weight",
+        "value": ""
+      },
+      {
+        "info": "BMI",
+        "key": "BMI",
+        "value": ""
+      }
+    ],
+    "isBoost": false,
+    "boostAnswers": [
+      "string"
+    ],
+    "fnction": 1
+  },
+  {
+    "question": "How much weight are you looking to lose?",
+    "answerType": 1,
+    "linkedQuestions": null,
+    "userAnswer": [
+      {
+        "info": "Less than 20 lbs",
+        "key": null,
+        "value": " "
+      },
+      {
+        "info": "20 – 50 lbs",
+        "key": null,
+        "value": " "
+      },
+      {
+        "info": "50 – 100 lbs",
+        "key": null,
+        "value": " "
+      },
+      {
+        "info": "More than 100 lbs",
+        "key": null,
+        "value": " "
+      }
+    ],
+    "possibleAnswers": [
+      {
+        "info": "Less than 20 lbs",
+        "key": null,
+        "value": " "
+      },
+      {
+        "info": "20 – 50 lbs",
+        "key": null,
+        "value": " "
+      },
+      {
+        "info": "50 – 100 lbs",
+        "key": null,
+        "value": " "
+      },
+      {
+        "info": "More than 100 lbs",
+        "key": null,
+        "value": " "
+      }
+    ],
+    "isBoost": false,
+    "boostAnswers": [
+      "string"
+    ],
+    "fnction": 1
+  },
+
+  {
+    "question": "Do you suffer from any of these health issues?",
+    "answerType": 6,
+    "linkedQuestions": null,
+    "userAnswer": [
+      {
+        "info": "High Blood Pressure",
+        "key": null,
+        "value": " "
+      },
+      {
+        "info": "Diabetes",
+        "key": null,
+        "value": " "
+      },
+      {
+        "info": "Sleep apnea",
+        "key": null,
+        "value": " "
+      },
+      {
+        "info": "Joint pains",
+        "key": null,
+        "value": " "
+      },
+      {
+        "info": "Acid reflux",
+        "key": null,
+        "value": " "
+      }
+
+    ],
+    "possibleAnswers": [
+      {
+        "info": "High Blood Pressure",
+        "key": null,
+        "value": " "
+      },
+      {
+        "info": "Diabetes",
+        "key": null,
+        "value": " "
+      },
+      {
+        "info": "Sleep apnea",
+        "key": null,
+        "value": " "
+      },
+      {
+        "info": "Joint pains",
+        "key": null,
+        "value": " "
+      },
+      {
+        "info": "Acid reflux",
+        "key": null,
+        "value": " "
+      }
+    ],
+    "isBoost": false,
+    "boostAnswers": [
+      " string"
+    ],
+    "function": 0
+  },
+
+    {
+      "question": "Based on your research, what service or procedure are you looking for?",
+      "answerType": 1,
+      "linkedQuestions": null,
+      "userAnswer": [
+        {
+          "info": "Gastric sleeve",
+          "key": null,
+          "value": " "
+        },
+        {
+          "info": "Gastric Bypass",
+          "key": null,
+          "value": " "
+        },
+        {
+          "info": "SADI",
+          "key": null,
+          "value": " "
+        },
+        {
+          "info": "Duodenal Switch",
+          "key": null,
+          "value": " "
+        },
+        {
+          "info": "Revision",
+          "key": null,
+          "value": " "
+        },
+        {
+          "info": "Skinny shots",
+          "key": null,
+          "value": " "
+        },
+        {
+          "info": "Undecided",
+          "key": null,
+          "value": " "
+        }
+      ],
+      "possibleAnswers": [
+        {
+          "info": "Gastric sleeve",
+          "key": null,
+          "value": " "
+        },
+        {
+          "info": "Gastric Bypass",
+          "key": null,
+          "value": " "
+        },
+        {
+          "info": "SADI",
+          "key": null,
+          "value": " "
+        },
+        {
+          "info": "Duodenal Switch",
+          "key": null,
+          "value": " "
+        },
+        {
+          "info": "Revision",
+          "key": null,
+          "value": " "
+        },
+        {
+          "info": "Skinny shots",
+          "key": null,
+          "value": " "
+        },
+        {
+          "info": "Undecided",
+          "key": null,
+          "value": " "
+        }
+      ],
+      "isBoost": true,
+      "boostAnswers": [
+        "Skinny shots"
+      ],
+      "function": 0
+    },
+
+  {
+    "question": "Where are you in your decision process?",
+    "answerType": 1,
+    "linkedQuestions": null,
+    "userAnswer": [
+      {
+        "info": "Still doing research",
+        "key": null,
+        "value": " "
+      },
+      {
+        "info": "Deciding on a procedure",
+        "key": null,
+        "value": " "
+      },
+      {
+        "info": "Choosing my Surgeon",
+        "key": null,
+        "value": " "
+      },
+      {
+        "info": "Ready to book appointment",
+        "key": null,
+        "value": " "
+      }
+    ],
+    "possibleAnswers": [
+      {
+        "info": "Still doing research",
+        "key": null,
+        "value": " "
+      },
+      {
+        "info": "Deciding on a procedure",
+        "key": null,
+        "value": " "
+      },
+      {
+        "info": "Choosing my Surgeon",
+        "key": null,
+        "value": " "
+      },
+      {
+        "info": "Ready to book appointment",
+        "key": null,
+        "value": " "
+      }
+    ],
+    "isBoost": true,
+    "boostAnswers": [
+      "Ready to book appointment"
+    ],
+    "function": 0
+  },
+
+  {
+    "question": "Which of the following is holding you back from taking the step to change your life? ",
+    "answerType": 1,
+    "linkedQuestions": null,
+    "userAnswer": [
+      {
+        "info": "Can I afford it?",
+        "key": null,
+        "value": " "
+      },
+      {
+        "info": "Will I be successful long term?",
+        "key": null,
+        "value": " "
+      },
+      {
+        "info": "Is surgery right for me?",
+        "key": null,
+        "value": " "
+      }
+    ],
+    "possibleAnswers": [
+      {
+        "info": "Can I afford it?",
+        "key": null,
+        "value": " "
+      },
+      {
+        "info": "Will I be successful long term?",
+        "key": null,
+        "value": " "
+      },
+      {
+        "info": "Is surgery right for me?",
+        "key": null,
+        "value": " "
+      }
+    ],
+    "isBoost": true,
+    "boostAnswers": [
+      "Is surgery right for me?"
+    ],
+    "function": 0
+  },
+
+    {
+      "question": "Which payment option would you be using? ",
+      "answerType": 1,
+      "linkedQuestions": null,
+      "userAnswer": [
+        {
+          "info": "Health insurance",
+          "key": null,
+          "value": " "
+        },
+        {
+          "info": "Self pay",
+          "key": null,
+          "value": " "
+        }
+      ],
+      "possibleAnswers": [
+        {
+          "info": "Health insurance",
+          "key": null,
+          "value": " "
+        },
+        {
+          "info": "Self pay",
+          "key": null,
+          "value": " "
+        }
+      ],
+      "isBoost": true,
+      "boostAnswers": [
+        "Self pay"
+      ],
+      "function": 0
+    }
+  ]
